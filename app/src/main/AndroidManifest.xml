@@ -27,6 +27,12 @@
         <activity android:name=".ForgotPasswordActivity" android:exported="false"/>
         <activity android:name=".DashboardActivity" android:exported="false"/>
 
+        <!-- my screens (Person 4) -->
+        <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".QuizActivity" android:exported="false"/>
+        <activity android:name=".QuizResultActivity" android:exported="false"/>
+        <activity android:name=".ExercisesActivity" android:exported="false"/>
+        <activity android:name=".ProgressActivity" android:exported="false"/>
 
     </application>
 </manifest>

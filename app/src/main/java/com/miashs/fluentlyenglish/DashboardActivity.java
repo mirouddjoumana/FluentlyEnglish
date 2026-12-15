@@ -45,6 +45,17 @@ public class DashboardActivity extends AppCompatActivity {
 
         loadUser();
 
+        btnExercises.setOnClickListener(v -> {
+            startActivity(new Intent(this, ExercisesActivity.class));
+        });
+
+        btnQuiz.setOnClickListener(v -> {
+            startActivity(new Intent(this, QuizActivity.class));
+        });
+
+        btnProgress.setOnClickListener(v -> {
+            startActivity(new Intent(this, ProgressActivity.class));
+        });
 
         btnLogout.setOnClickListener(v -> {
             session.logout();
