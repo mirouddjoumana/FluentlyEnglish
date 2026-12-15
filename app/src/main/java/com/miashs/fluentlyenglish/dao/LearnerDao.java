@@ -14,19 +14,21 @@ public interface LearnerDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long insertLearner(Learner learner);
 
+
     @Query("SELECT * FROM learners WHERE email = :email LIMIT 1")
     Learner getLearnerByEmail(String email);
 
     @Query("SELECT * FROM learners WHERE id = :id LIMIT 1")
     Learner getLearnerById(int id);
 
-    @Query("SELECT COUNT(*) FROM learners")
-    int getLearnerCount();
+
+    @Query("UPDATE learners SET passwordHash = :hash, passwordSalt = :salt WHERE id = :id")
+    int updatePassword(int id, String hash, String salt);
 
     @Update
-    void updateLearner(Learner learner);
+    int updateLearner(Learner learner);
 
-    // ForgotPassword
-    @Query("UPDATE learners SET passwordHash = :hash, passwordSalt = :salt WHERE id = :id")
-    void updatePassword(int id, String hash, String salt);
+    @Query("DELETE FROM learners WHERE id = :id")
+    int deleteById(int id);
+
 }

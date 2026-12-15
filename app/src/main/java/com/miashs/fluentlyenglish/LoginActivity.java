@@ -2,12 +2,16 @@ package com.miashs.fluentlyenglish;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.miashs.fluentlyenglish.database.AppDatabase;
 import com.miashs.fluentlyenglish.models.Learner;
 import com.miashs.fluentlyenglish.utils.PasswordUtils;
@@ -16,17 +20,23 @@ import com.miashs.fluentlyenglish.utils.ValidationUtils;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class LoginActivity extends AppCompatActivity {
 
+    private static final String TAG = "LoginActivity";
+
     private EditText etEmail, etPassword;
+    private TextInputLayout tilEmail, tilPassword;
     private TextView tvLoginMessage;
-    private Button btnLogin;
-    private TextView btnGoToRegister, btnForgotPassword;
+    private Button btnLogin, btnGoToRegister, btnForgotPassword;
 
     private AppDatabase database;
     private SessionManager session;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final AtomicBoolean isSubmitting = new AtomicBoolean(false);
+    private volatile boolean isDestroyedFlag = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +45,8 @@ public class LoginActivity extends AppCompatActivity {
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
+        tilEmail = findViewById(R.id.tilEmail);
+        tilPassword = findViewById(R.id.tilPassword);
         tvLoginMessage = findViewById(R.id.tvLoginMessage);
         btnLogin = findViewById(R.id.btnLogin);
         btnGoToRegister = findViewById(R.id.btnGoToRegister);
@@ -42,6 +54,13 @@ public class LoginActivity extends AppCompatActivity {
 
         database = AppDatabase.getDatabase(getApplicationContext());
         session = new SessionManager(this);
+
+        etEmail.addTextChangedListener(new SimpleTextWatcher() {
+            @Override public void afterTextChanged(Editable s) { tilEmail.setError(null); }
+        });
+        etPassword.addTextChangedListener(new SimpleTextWatcher() {
+            @Override public void afterTextChanged(Editable s) { tilPassword.setError(null); }
+        });
 
         btnLogin.setOnClickListener(v -> login());
 
@@ -55,74 +74,102 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void login() {
-        String email = etEmail.getText().toString().trim().toLowerCase();
+        tilEmail.setError(null);
+        tilPassword.setError(null);
+        showMessage("");
+
+        String email = ValidationUtils.normalizeEmail(etEmail.getText().toString());
         String password = etPassword.getText().toString();
 
-        // verify empty
-        if (ValidationUtils.isEmpty(email) || ValidationUtils.isEmpty(password)) {
-            showMessage("Please complete all fields.");
-            return;
-        }
+        boolean hasEmpty = false;
+        if (ValidationUtils.isEmpty(email)) { tilEmail.setError("Email is required"); hasEmpty = true; }
+        if (ValidationUtils.isEmpty(password)) { tilPassword.setError("Password is required"); hasEmpty = true; }
+        if (hasEmpty) { showMessage("Please complete all fields."); return; }
 
-        // check the email
         if (!ValidationUtils.isValidEmail(email)) {
+            tilEmail.setError("Enter a valid email address");
             showMessage("Please enter a valid email address.");
             return;
         }
 
+        if (!isSubmitting.compareAndSet(false, true)) return;
+
         btnLogin.setEnabled(false);
         showMessage("Signing in...");
-
-        executor.execute(() -> {
-            try {
-                Learner learner = database.learnerDao().getLearnerByEmail(email);
+        try {
+            executor.execute(() -> {
                 boolean success = false;
+                boolean dbError = false;
+                int learnerId = -1;
 
-                if (learner != null) {
-                    String computed = PasswordUtils.hashPassword(
-                            password, learner.getPasswordSalt());
-                    success = computed.equals(learner.getPasswordHash());
+                try {
+                    Learner learner = database.learnerDao().getLearnerByEmail(email);
+                    if (learner != null) {
+                        success = PasswordUtils.verifyPassword(
+                                password,
+                                learner.getPasswordHash(),
+                                learner.getPasswordSalt());
+
+                        if (success) learnerId = learner.getId();
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Login error", e);
+                    dbError = true;
                 }
 
                 final boolean ok = success;
-                final Learner l = learner;
+                final boolean technicalError = dbError;
+                final int id = learnerId;
 
                 runOnUiThread(() -> {
+                    isSubmitting.set(false);
+                    if (isFinishing() || isDestroyed() || isDestroyedFlag) return;
+
                     btnLogin.setEnabled(true);
 
-                    if (ok && l != null) {
-                        // success if the password AND email correct
-                        showMessage("Login successful!");
-                        session.saveSession(l.getId());
+                    if (technicalError) {
+                        showMessage("Unable to sign in right now. Please try again.");
+                        return;
+                    }
 
-                        // switch to dashboard
-                        etEmail.postDelayed(() -> {
-                            Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                            startActivity(intent);
-                            finish();
-                        }, 800);
+                    if (ok && id != -1) {
+                        session.saveSession(id);
+                        Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
                     } else {
-
                         showMessage("Incorrect email or password");
                     }
                 });
-            } catch (Exception e) {
-                runOnUiThread(() -> {
-                    btnLogin.setEnabled(true);
-                    showMessage("Login failed. Please try again.");
-                });
+            });
+        } catch (RejectedExecutionException e) {
+            isSubmitting.set(false);
+            if (!isFinishing() && !isDestroyed()) {
+                btnLogin.setEnabled(true);
+                showMessage("Unable to sign in right now. Please try again.");
             }
-        });
+        }
     }
 
     private void showMessage(String message) {
-        tvLoginMessage.setText(message);
+        if (message == null || message.isEmpty()) {
+            tvLoginMessage.setVisibility(TextView.GONE);
+        } else {
+            tvLoginMessage.setText(message);
+            tvLoginMessage.setVisibility(TextView.VISIBLE);
+        }
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        executor.shutdown();
+        isDestroyedFlag = true;
+        executor.shutdownNow();
+    }
+
+    private abstract static class SimpleTextWatcher implements TextWatcher {
+        @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+        @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
     }
 }

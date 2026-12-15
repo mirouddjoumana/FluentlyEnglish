@@ -22,11 +22,24 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".LoginActivity" android:exported="false"/>
-        <activity android:name=".RegisterAccountActivity" android:exported="false"/>
-        <activity android:name=".ForgotPasswordActivity" android:exported="false"/>
-        <activity android:name=".DashboardActivity" android:exported="false"/>
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".RegisterAccountActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
 
     </application>
 </manifest>

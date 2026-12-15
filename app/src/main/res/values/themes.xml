@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-
     <style name="Theme.FluentlyEnglish" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">#1976D2</item>
         <item name="colorPrimaryVariant">#0D47A1</item>
@@ -9,6 +8,38 @@
         <item name="colorSecondary">#03DAC5</item>
         <item name="colorSecondaryVariant">#018786</item>
         <item name="colorOnSecondary">#000000</item>
+    </style>
+
+    <style name="DashboardGridCard">
+        <item name="android:layout_height">100dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_card_rounded</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="DashboardGridLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/primary_dark</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="DashboardLevelChip" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:textColor">@color/primary_dark</item>
+        <item name="android:background">@drawable/bg_chip_white</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/divider_gray</item>
+    </style>
+
+    <style name="DashboardLevelChipSelected" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="backgroundTint">@color/primary_dark</item>
+        <item name="cornerRadius">12dp</item>
     </style>
 
 </resources>
