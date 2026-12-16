@@ -1,0 +1,41 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?android:attr/colorBackground" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/levels_title" android:textSize="26sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/levels_subtitle" android:textColor="?android:attr/textColorSecondary" android:textSize="15sp"/>
+        <!--  Filled in Java: "Your level: B1"  -->
+        <TextView android:id="@+id/tvCurrentLevel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="#2563EB" android:textSize="16sp" android:textStyle="bold"/>
+        <!--  ================= A1 =================  -->
+        <LinearLayout android:id="@+id/cardA1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/bg_badge" android:backgroundTint="#22C55E" android:gravity="center" android:text="A1" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/levels_a1_name" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/levels_a1_desc" android:textColor="?android:attr/textColorSecondary" android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--  ================= A2 =================  -->
+        <LinearLayout android:id="@+id/cardA2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/bg_badge" android:backgroundTint="#3B82F6" android:gravity="center" android:text="A2" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/levels_a2_name" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/levels_a2_desc" android:textColor="?android:attr/textColorSecondary" android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--  ================= B1 =================  -->
+        <LinearLayout android:id="@+id/cardB1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/bg_badge" android:backgroundTint="#F59E0B" android:gravity="center" android:text="B1" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/levels_b1_name" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/levels_b1_desc" android:textColor="?android:attr/textColorSecondary" android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--  ================= B2 =================  -->
+        <LinearLayout android:id="@+id/cardB2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+            <TextView android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/bg_badge" android:backgroundTint="#8B5CF6" android:gravity="center" android:text="B2" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/levels_b2_name" android:textSize="18sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/levels_b2_desc" android:textColor="?android:attr/textColorSecondary" android:textSize="14sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <Button android:id="@+id/btnOpenProfile" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/levels_profile_button" android:textColor="#FFFFFF" app:backgroundTint="#2563EB"/>
+    </LinearLayout>
+</ScrollView>

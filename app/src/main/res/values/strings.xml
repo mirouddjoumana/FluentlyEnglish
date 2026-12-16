@@ -1,3 +1,118 @@
 <resources>
+    <!-- ===== App ===== -->
     <string name="app_name">FluentlyEnglish</string>
+    <string name="dashboard_greeting">Welcome</string>
+    <string name="dashboard_subtitle">Continue your learning journey</string>
+    <string name="chat_title">Your smart assistant for learning English</string>
+    <string name="chat_open">Start conversation</string>
+    <string name="switch_language_label">English</string>
+
+    <!-- ===== Common ===== -->
+    <string name="action_back">Back</string>
+    <string name="action_home">🏠 Home</string>
+    <string name="action_next">Next</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_logout">Logout</string>
+
+    <!-- ===== Main screen / Dashboard shortcuts ===== -->
+    <string name="main_title">FluentlyEnglish</string>
+    <string name="main_welcome">Welcome</string>
+    <string name="main_quiz">Quizzes</string>
+    <string name="main_exercises">Exercises</string>
+    <string name="main_progress">My Progress</string>
+    <string name="main_profile">Profile</string>
+    <string name="main_levels">Levels</string>
+    <string name="main_lessons">Lessons</string>
+    <string name="main_vocabulary">Vocabulary</string>
+    <string name="main_favorites">Favorites</string>
+    <string name="main_chat">Ask AI</string>
+    <string name="main_notifications">Notifications</string>
+
+    <!-- ===== Person 2: Levels ===== -->
+    <string name="levels_title">Choose your level</string>
+    <string name="levels_subtitle">Pick a level to start learning</string>
+    <string name="levels_your_level">Your level: %1$s</string>
+    <string name="levels_a1_name">A1 · Beginner</string>
+    <string name="levels_a1_desc">Basic words, greetings and simple sentences.</string>
+    <string name="levels_a2_name">A2 · Elementary</string>
+    <string name="levels_a2_desc">Everyday situations, simple past and present.</string>
+    <string name="levels_b1_name">B1 · Intermediate</string>
+    <string name="levels_b1_desc">Express opinions, talk about experiences and plans.</string>
+    <string name="levels_b2_name">B2 · Upper-Intermediate</string>
+    <string name="levels_b2_desc">Discuss complex topics and speak fluently.</string>
+    <string name="levels_profile_button">My profile</string>
+
+    <!-- ===== Person 2: Lessons ===== -->
+    <string name="lessons_title">Level %1$s lessons</string>
+    <string name="lessons_loading">Loading lessons...</string>
+    <string name="lessons_empty">No lessons available for this level yet.</string>
+    <string name="lessons_load_failed">Could not load the lessons. Please try again.</string>
+    <string name="lesson_number">Lesson %1$d</string>
+
+    <!-- ===== Person 2: Lesson detail ===== -->
+    <string name="lesson_not_found">Lesson not found.</string>
+    <string name="lesson_back">Back</string>
+    <string name="lesson_watch_video">Watch video</string>
+    <string name="lesson_video_opening">Opening video...</string>
+    <string name="lesson_video_failed">Could not open the video. Please check your internet connection.</string>
+
+    <!-- ===== Person 2: Profile ===== -->
+    <string name="profile_title">My profile</string>
+    <string name="profile_name_label">Full name</string>
+    <string name="profile_age_label">Age</string>
+    <string name="profile_email_label">Email (cannot be changed)</string>
+    <string name="profile_level_label">English level</string>
+    <string name="profile_save">Save changes</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_loading">Loading your profile...</string>
+    <string name="profile_saving">Saving...</string>
+    <string name="profile_updated">Profile updated!</string>
+    <string name="profile_update_failed">Could not update your profile. Please try again.</string>
+    <string name="profile_load_failed">Could not load your profile.</string>
+    <string name="profile_not_found">Account not found. Please log in again.</string>
+    <string name="profile_not_logged_in">Please log in first.</string>
+    <string name="profile_error_empty_fields">Please complete all fields.</string>
+    <string name="profile_error_name_short">Name must contain at least 2 characters.</string>
+    <string name="profile_error_invalid_age">Please enter a valid age.</string>
+    <string name="profile_error_age_range">Please enter an age between 5 and 120.</string>
+
+    <!-- ===== Person 4: Quiz ===== -->
+    <string name="quiz_question_format">Question %1$d/%2$d</string>
+    <string name="quiz_feedback_correct">Correct!</string>
+    <string name="quiz_feedback_wrong">Not quite.</string>
+    <string name="quiz_next">Next</string>
+    <string name="quiz_try_again">Try again</string>
+    <string name="quiz_back_to_home">Back to home 🏠</string>
+    <string name="quiz_home">🏠 Home</string>
+    <string name="quiz_score_format">Your score: %1$d/%2$d</string>
+    <string name="quiz_message_perfect">Excellent! Perfect score 🎉</string>
+    <string name="quiz_message_good">Well done! Keep practising.</string>
+    <string name="quiz_message_try_again">Keep going! Try again.</string>
+
+    <!-- ===== Person 4: Exercises ===== -->
+    <string name="exercises_title">Exercises</string>
+    <string name="exercises_subtitle">Choose a category below to start practising.</string>
+    <string name="exercises_grammar">Grammar</string>
+    <string name="exercises_culture">Culture</string>
+    <string name="exercises_vocabulary">Vocabulary</string>
+    <string name="exercises_syntax">Syntax</string>
+
+    <!-- ===== Person 4: Progress ===== -->
+    <string name="progress_title">My Progress</string>
+    <string name="progress_empty">No quiz results yet. Take a quiz to see your progress!</string>
+    <string name="progress_summary_format">You completed %1$d quizzes with an average score of %2$d%%.</string>
+
+    <!-- ===== Person 5: Notifications ===== -->
+    <string name="notif_permission_denied">Notification permission is required to receive study reminders.</string>
+    <string name="notif_selected_time">Reminder time: %1$s</string>
+    <string name="notif_channel_name">Study reminders</string>
+    <string name="notif_channel_desc">Daily reminders to study English</string>
+    <string name="notif_title">Time to learn!</string>
+    <string name="notif_text">A few minutes of English practice keeps your streak alive.</string>
+    <string name="notif_message">Time to practise your English! A few minutes a day keeps your streak alive.</string>
+    <string name="notif_settings_title">Study Reminders</string>
+    <string name="notif_daily_reminder">Daily reminder</string>
+    <string name="notif_daily_reminder_desc">Get a daily notification to practise English</string>
+    <string name="notif_choose_time">Choose reminder time</string>
+    <string name="notif_test">Send test notification</string>
 </resources>

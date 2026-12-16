@@ -1,0 +1,14 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?android:attr/colorBackground" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <!--  Level badge (A1, A2, B1, B2)  -->
+        <TextView android:id="@+id/tvLessonLevel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:paddingStart="14dp" android:paddingTop="4dp" android:paddingEnd="14dp" android:paddingBottom="4dp" android:textColor="#2563EB" android:textSize="14sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvLessonTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textSize="26sp" android:textStyle="bold"/>
+        <!--  Progress / error message  -->
+        <TextView android:id="@+id/tvLessonMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="?android:attr/textColorSecondary" android:textSize="15sp"/>
+        <!--  Video button (hidden until the lesson is loaded and has a video link)  -->
+        <Button android:id="@+id/btnWatchVideo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/lesson_watch_video" android:textColor="#FFFFFF" android:visibility="gone" app:backgroundTint="#DC2626"/>
+        <!--  The text of the lesson  -->
+        <TextView android:id="@+id/tvLessonContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:lineSpacingExtra="6dp" android:padding="16dp" android:textIsSelectable="true" android:textSize="16sp"/>
+        <Button android:id="@+id/btnBack" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/lesson_back" android:textColor="#FFFFFF" app:backgroundTint="#2563EB"/>
+    </LinearLayout>
+</ScrollView>

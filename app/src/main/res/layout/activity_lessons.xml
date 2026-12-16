@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?android:attr/colorBackground" android:fitsSystemWindows="true" android:orientation="vertical" android:padding="20dp">
+    <!--  Example: "Level A1 lessons" (set in Java)  -->
+    <TextView android:id="@+id/tvLessonsTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="26sp" android:textStyle="bold"/>
+    <!--  Progress / empty / error message  -->
+    <TextView android:id="@+id/tvLessonsMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="?android:attr/textColorSecondary" android:textSize="15sp"/>
+    <!--  The scrolling list of lessons  -->
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvLessons" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="12dp" android:layout_weight="1" android:clipToPadding="false"/>
+</LinearLayout>

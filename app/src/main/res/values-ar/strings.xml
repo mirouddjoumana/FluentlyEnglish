@@ -1,0 +1,119 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- App -->
+    <string name="app_name">FluentlyEnglish</string>
+    <string name="dashboard_greeting">مرحباً</string>
+    <string name="dashboard_subtitle">واصل رحلة تعلّمك</string>
+    <string name="chat_title">مساعدك الذكي لتعلّم الإنجليزية</string>
+    <string name="chat_open">ابدأ المحادثة</string>
+    <string name="switch_language_label">العربية</string>
+
+    <!-- Common -->
+    <string name="action_back">رجوع</string>
+    <string name="action_home">🏠 الرئيسية</string>
+    <string name="action_next">التالي</string>
+    <string name="action_retry">حاول مرة أخرى</string>
+    <string name="action_logout">تسجيل الخروج</string>
+
+    <!-- Main screen -->
+    <string name="main_title">FluentlyEnglish</string>
+    <string name="main_welcome">مرحباً</string>
+    <string name="main_quiz">الاختبارات</string>
+    <string name="main_exercises">التمارين</string>
+    <string name="main_progress">تقدّمي</string>
+    <string name="main_profile">الملف الشخصي</string>
+    <string name="main_levels">المستويات</string>
+    <string name="main_lessons">الدروس</string>
+    <string name="main_vocabulary">المفردات</string>
+    <string name="main_favorites">المفضلة</string>
+    <string name="main_chat">اسأل الذكاء الاصطناعي</string>
+    <string name="main_notifications">الإشعارات</string>
+
+    <!-- Person 2: Levels -->
+    <string name="levels_title">اختر مستواك</string>
+    <string name="levels_subtitle">اختر مستوى لتبدأ التعلّم</string>
+    <string name="levels_your_level">مستواك: %1$s</string>
+    <string name="levels_a1_name">A1 · مبتدئ</string>
+    <string name="levels_a1_desc">كلمات أساسية وتحيات وجمل بسيطة.</string>
+    <string name="levels_a2_name">A2 · أساسي</string>
+    <string name="levels_a2_desc">مواقف الحياة اليومية والماضي والحاضر البسيط.</string>
+    <string name="levels_b1_name">B1 · متوسط</string>
+    <string name="levels_b1_desc">التعبير عن الآراء والحديث عن التجارب والخطط.</string>
+    <string name="levels_b2_name">B2 · فوق المتوسط</string>
+    <string name="levels_b2_desc">مناقشة مواضيع معقدة والتحدث بطلاقة.</string>
+    <string name="levels_profile_button">ملفي الشخصي</string>
+
+    <!-- Person 2: Lessons -->
+    <string name="lessons_title">دروس المستوى %1$s</string>
+    <string name="lessons_loading">جارٍ تحميل الدروس...</string>
+    <string name="lessons_empty">لا توجد دروس لهذا المستوى بعد.</string>
+    <string name="lessons_load_failed">تعذّر تحميل الدروس. حاول مرة أخرى.</string>
+    <string name="lesson_number">الدرس %1$d</string>
+
+    <!-- Person 2: Lesson detail -->
+    <string name="lesson_not_found">الدرس غير موجود.</string>
+    <string name="lesson_back">رجوع</string>
+    <string name="lesson_watch_video">شاهد الفيديو</string>
+    <string name="lesson_video_opening">جارٍ فتح الفيديو...</string>
+    <string name="lesson_video_failed">تعذّر فتح الفيديو. تحقّق من اتصالك بالإنترنت.</string>
+
+    <!-- Person 2: Profile -->
+    <string name="profile_title">ملفي الشخصي</string>
+    <string name="profile_name_label">الاسم الكامل</string>
+    <string name="profile_age_label">العمر</string>
+    <string name="profile_email_label">البريد الإلكتروني (لا يمكن تغييره)</string>
+    <string name="profile_level_label">مستوى الإنجليزية</string>
+    <string name="profile_save">حفظ التعديلات</string>
+    <string name="profile_logout">تسجيل الخروج</string>
+    <string name="profile_loading">جارٍ تحميل ملفك...</string>
+    <string name="profile_saving">جارٍ الحفظ...</string>
+    <string name="profile_updated">تم تحديث الملف الشخصي!</string>
+    <string name="profile_update_failed">تعذّر تحديث ملفك. حاول مرة أخرى.</string>
+    <string name="profile_load_failed">تعذّر تحميل ملفك.</string>
+    <string name="profile_not_found">الحساب غير موجود. الرجاء تسجيل الدخول من جديد.</string>
+    <string name="profile_not_logged_in">الرجاء تسجيل الدخول أولًا.</string>
+    <string name="profile_error_empty_fields">الرجاء ملء جميع الحقول.</string>
+    <string name="profile_error_name_short">يجب أن يحتوي الاسم على حرفين على الأقل.</string>
+    <string name="profile_error_invalid_age">الرجاء إدخال عمر صحيح.</string>
+    <string name="profile_error_age_range">الرجاء إدخال عمر بين 5 و120.</string>
+
+    <!-- Person 4: Quiz -->
+    <string name="quiz_question_format">السؤال %1$d/%2$d</string>
+    <string name="quiz_feedback_correct">إجابة صحيحة!</string>
+    <string name="quiz_feedback_wrong">إجابة غير صحيحة.</string>
+    <string name="quiz_next">التالي</string>
+    <string name="quiz_try_again">حاول مرة أخرى</string>
+    <string name="quiz_back_to_home">العودة للرئيسية 🏠</string>
+    <string name="quiz_home">🏠 الرئيسية</string>
+    <string name="quiz_score_format">نتيجتك: %1$d/%2$d</string>
+    <string name="quiz_message_perfect">ممتاز! درجة كاملة 🎉</string>
+    <string name="quiz_message_good">أحسنت! واصل التدريب.</string>
+    <string name="quiz_message_try_again">واصل المحاولة!</string>
+
+    <!-- Person 4: Exercises -->
+    <string name="exercises_title">التمارين</string>
+    <string name="exercises_subtitle">اختر فئة أدناه لبدء التدريب.</string>
+    <string name="exercises_grammar">القواعد</string>
+    <string name="exercises_culture">الثقافة</string>
+    <string name="exercises_vocabulary">المفردات</string>
+    <string name="exercises_syntax">التركيب</string>
+
+    <!-- Person 4: Progress -->
+    <string name="progress_title">تقدّمي</string>
+    <string name="progress_empty">لا توجد نتائج اختبارات بعد. ابدأ اختباراً لرؤية تقدّمك!</string>
+    <string name="progress_summary_format">أكملت %1$d اختبارات بمتوسط %2$d%%.</string>
+
+    <!-- Person 5: Notifications -->
+    <string name="notif_permission_denied">إذن الإشعارات مطلوب لتلقّي تذكيرات الدراسة.</string>
+    <string name="notif_selected_time">وقت التذكير: %1$s</string>
+    <string name="notif_channel_name">تذكيرات الدراسة</string>
+    <string name="notif_channel_desc">تذكيرات يومية لدراسة الإنجليزية</string>
+    <string name="notif_title">حان وقت التعلّم!</string>
+    <string name="notif_text">بضع دقائق من ممارسة الإنجليزية تبقي سلسلة أيامك متواصلة.</string>
+    <string name="notif_message">حان وقت ممارسة الإنجليزية! بضع دقائق يومياً تحافظ على سلسلة أيامك.</string>
+    <string name="notif_settings_title">تذكيرات الدراسة</string>
+    <string name="notif_daily_reminder">تذكير يومي</string>
+    <string name="notif_daily_reminder_desc">احصل على إشعار يومي لممارسة الإنجليزية</string>
+    <string name="notif_choose_time">اختر وقت التذكير</string>
+    <string name="notif_test">إرسال إشعار تجريبي</string>
+</resources>
